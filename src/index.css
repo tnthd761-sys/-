@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Jua", sans-serif;
+  --font-body: "Gowun Dodum", sans-serif;
+  --color-meadow-bg: #f6faf0;
+  --color-meadow-surface: #ffffff;
+  --color-meadow-border: #e1ebd4;
+  --color-meadow-accent: #5ba34f;
+  --color-meadow-accent-dark: #498b3e;
+  --color-meadow-lime: #f1fab6;
+  --color-ink: #2c3527;
+  --color-ink-muted: #64705b;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-meadow-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled),
+  a {
+    cursor: pointer;
+  }
+}
+
+.meadow-paper {
+  background-color: #f6faf0;
+  background-image: radial-gradient(rgba(91, 163, 79, 0.11) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+@keyframes countdown-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes shutter-flash {
+  0% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes shot-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.88);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-countdown-pop {
+  animation: countdown-pop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shutter-flash {
+  opacity: 0;
+  animation: shutter-flash 0.22s ease-out forwards;
+}
+
+.animate-shot-pop {
+  animation: shot-pop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-countdown-pop,
+  .animate-shot-pop {
+    animation: none;
+  }
+  .animate-shutter-flash {
+    animation: none;
+    opacity: 0;
+    display: none;
+  }
+}
